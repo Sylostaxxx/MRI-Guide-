@@ -37,8 +37,8 @@
     ['Spine','./atlas/plates/cervical.webp','Cervical, thoracic, lumbar and sacral MRI',['cervical','thoracic','lumbar','sacrum']],
     ['Upper Extremities','./atlas/plates/hand-bones.webp','Real MRI and illustrated references',['shoulder','arm','elbow','forearm','wrist','hand']],
     ['Lower Extremities','./atlas/plates/knee.webp','Hip, thigh, knee, lower leg and ankle MRI',['hip','thigh','knee','leg','ankle','foot']],
-    ['Abdomen & Pelvis','./atlas/plates/liver.webp','Abdominal, hip and prostate MRI',['abdomen','pelvis','prostate']],
-    ['Chest & Cardiac','./atlas/plates/heart.webp','Partial cardiac MRI available',['chest','heart']]
+    ['Abdomen & Pelvis','./atlas/plates/liver.webp','Abdominal, hip and prostate MRI',['abdomen','liver','kidneys','pelvis','prostate']],
+    ['Chest & Cardiac','./atlas/plates/heart.webp','Chest, breast and partial cardiac MRI',['chest','heart','breast']]
   ];
   const rows=new Map(BodyIndex.groups.flatMap(([,entries])=>entries.map(row=>[row[0],row])));
   function renderAnatomy(){

@@ -490,7 +490,7 @@ test('focused topics exhaust their questions before cycling and preserve the exa
   assert.deepEqual(RegistryCore.buildForm(RegistryContent.bank,RegistryBlueprints.arrt),
     RegistryCore.buildForm(RegistryContent.bank.filter(q=>!additions.includes(q)),RegistryBlueprints.arrt));
   const rows=BodyIndex.groups.flatMap(([,regions])=>regions);
-  assert.equal(rows.length,32);
+  assert.equal(rows.length,35);
   assert.ok(rows.find(row=>row[0]==='hand'&&row[4]==='hand-bones'));
   assert.ok(rows.find(row=>row[0]==='long-bones'&&row[4]==='long-bone'));
 });
