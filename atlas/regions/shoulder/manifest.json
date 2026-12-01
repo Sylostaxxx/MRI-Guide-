@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0058",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Shoulder MRI",
+  "modality": "MRI",
+  "sourceCase": "s0058",
+  "sourceStudy": "mri shoulder",
+  "sequence": "Source sequence code SE; TE 34.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    448,
+    448,
+    35
+  ],
+  "spacingMM": [
+    0.3124999931289558,
+    0.3124999933725036,
+    2.399999624908864
+  ],
+  "affine": [
+    0.28845176100730896,
+    -0.09932190924882889,
+    -0.5201416015625,
+    104.10743713378906,
+    0.11910953372716904,
+    0.259954035282135,
+    0.96820068359375,
+    -40.276573181152344,
+    0.01627102494239807,
+    -0.14218053221702576,
+    2.1335506439208984,
+    4.91653299331665
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Shoulder MRI",
+      "path": "./atlas/regions/shoulder/image.nii.gz",
+      "bytes": 9048719,
+      "sha256": "67411b38d70b6c7da06b8048473f5571fca570c88004156afc12760a975e97cc",
+      "sourceFile": "s0058/mri.nii.gz",
+      "sourceSha256": "6d3460182d860a3755f2e7756de276c4bdfbd20ab13d63c146064aded3a61891"
+    }
+  ]
+}

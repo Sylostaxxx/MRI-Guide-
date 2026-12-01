@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0219",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Abdominal MRI",
+  "modality": "MRI",
+  "sourceCase": "s0219",
+  "sourceStudy": "mri abdomen",
+  "sequence": "Source sequence code SE; TE 96.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "RAS+ native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    384,
+    312,
+    86
+  ],
+  "spacingMM": [
+    1.09375,
+    1.09375,
+    6.0
+  ],
+  "affine": [
+    1.09375,
+    0.0,
+    0.0,
+    -223.11924743652344,
+    0.0,
+    1.09375,
+    0.0,
+    -155.01824951171875,
+    0.0,
+    0.0,
+    6.0,
+    -383.7799987792969
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Abdominal MRI",
+      "path": "./atlas/regions/abdomen/image.nii.gz",
+      "bytes": 12130943,
+      "sha256": "3ff32d681d9b79a954a317950e65d0da8b1f8b3fede66e827c4c155988caf22f",
+      "sourceFile": "s0219/mri.nii.gz",
+      "sourceSha256": "84f83aa44b4b14f350008e4296285cab78a921953aa76cdaaf16fce8a215cb61"
+    }
+  ]
+}

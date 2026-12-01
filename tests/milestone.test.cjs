@@ -490,7 +490,7 @@ test('focused topics exhaust their questions before cycling and preserve the exa
   assert.deepEqual(RegistryCore.buildForm(RegistryContent.bank,RegistryBlueprints.arrt),
     RegistryCore.buildForm(RegistryContent.bank.filter(q=>!additions.includes(q)),RegistryBlueprints.arrt));
   const rows=BodyIndex.groups.flatMap(([,regions])=>regions);
-  assert.equal(rows.length,32);
+  assert.equal(rows.length,35);
   assert.ok(rows.find(row=>row[0]==='hand'&&row[4]==='hand-bones'));
   assert.ok(rows.find(row=>row[0]==='long-bones'&&row[4]==='long-bone'));
 });
@@ -627,5 +627,58 @@ test('new atlas volumes have licensed hashes, aligned masks and in-mask anchors'
       assert.ok(volume.p[voxelIndex(volume.dim,point)]>0);
     }
     assert.ok(!fs.readFileSync('sw.js','utf8').includes(manifest.volumes[0].path));
+  }
+});
+
+require('../atlas/models/manifest.js');
+require('../regional-mri.js');
+test('BodyParts3D delivers all eleven licensed packs and aligned, selectable source elements',()=>{
+  const {gunzipSync}=require('node:zlib');
+  assert.equal(ModelAtlas.license,'CC BY 4.0');
+  assert.equal(Object.keys(ModelAtlas.packs).length,11);
+  assert.equal(Object.keys(ModelAtlas.structures).length,460);
+  const elements=new Map();
+  for(const [system,entry] of Object.entries(ModelAtlas.packs)){
+    const bytes=fs.readFileSync(entry.path);
+    assert.equal(bytes.length,entry.bytes);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256);
+    const meshes=JSON.parse(gunzipSync(bytes));
+    assert.equal(Object.keys(meshes).length,entry.meshes);
+    for(const [id,[vertices,indices]] of Object.entries(meshes)){
+      assert.ok(vertices.length>=9&&vertices.length%3===0&&indices.length>=3&&indices.length%3===0,id);
+      assert.ok(vertices.every(Number.isFinite),id);
+      assert.ok(indices.every(index=>Number.isInteger(index)&&index>=0&&index<vertices.length/3),id);
+      const digest=createHash('sha256').update(JSON.stringify([vertices,indices])).digest('hex');
+      if(elements.has(id))assert.equal(elements.get(id),digest,id);
+      elements.set(id,digest);
+    }
+    for(const [id,item] of Object.entries(ModelAtlas.structures).filter(([,item])=>item.system===system)){
+      assert.match(id,/^FMA\d+$/);
+      assert.ok(item.parts.length&&item.parts.every(p=>Object.hasOwn(meshes,p)),id);
+      if(item.mri){
+        const asset=RegistryImages[item.mri.asset];
+        assert.ok(asset.marker&&asset.verification==='source-verified',id);
+        assert.equal(asset.labelName.toLowerCase(),item.name,id);
+      }
+    }
+  }
+});
+
+test('regional MRI acquisitions retain source planes, hashes, and downloadable rather than precached assets',async()=>{
+  assert.equal(Object.keys(RegionalMRI).length,15);
+  for(const [id,pack] of Object.entries(RegionalMRI)){
+    const manifest=JSON.parse(fs.readFileSync(pack.path));
+    const [entry]=manifest.volumes;
+    assert.equal(manifest.license,'CC BY-NC-SA 2.0');
+    assert.equal(manifest.modality,'MRI');
+    assert.equal(manifest.volumes.length,1);
+    assert.ok(!Object.keys(manifest.labels).length&&pack.unlabeled,id);
+    const bytes=fs.readFileSync(entry.path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256,id);
+    const image=await parse(bytes);
+    verifyAtlasGrid(image,null,{oblique:pack.oblique});
+    assert.deepEqual(image.dim,manifest.dimensions,id);
+    assert.ok(image.dim[pack.acquiredAxis]>=15&&image.hi>image.lo,id);
+    assert.ok(fs.existsSync(pack.preview),id);
   }
 });

@@ -37,13 +37,28 @@ if (pack.title) {
 }
 for(const [key,value] of Object.entries(AtlasCoverage.packs))el('atlasRegion').add(new Option(value.title,key));
 el('atlasRegion').value=region;
+const plates = {
+  brain:['brainstem','brain-cross'],spine:['cervical',null],knee:['knee','knee-cross'],cardiac:['heart','heart-cross'],
+  hand:['hand-bones',null],wrist:['carpal-tunnel',null],forearm:['forearm-bones',null],arm:['humerus',null],
+  thigh:['quadriceps',null],hip:['femur',null],leg:['leg-bones',null],ankle:['foot-bones',null],
+  chest:['lungs',null],abdomen:['liver',null]
+};
+function supportsMode(mode){
+  if(!extra||mode==='mri')return true;
+  return mode==='cross'?Boolean(plates[region]?.[1]):Boolean(plates[region]?.[0]);
+}
 const extra=Object.hasOwn(AtlasCoverage.packs,region);
+const modelRegion=({brain:'Head',iac:'Head',mra:'Head',spine:'Spine',lumbar:'Spine',thoracic:'Spine',
+  knee:'Lower extremity',hip:'Lower extremity',leg:'Lower extremity',thigh:'Lower extremity',ankle:'Lower extremity',
+  forearm:'Upper extremity',shoulder:'Upper extremity',arm:'Upper extremity',wrist:'Upper extremity',hand:'Upper extremity',elbow:'Upper extremity',
+  cardiac:'Chest',chest:'Chest',breast:'Chest',abdomen:'Abdomen',prostate:'Pelvis',sacrum:'Spine'})[region];
+el('open3D').href='./anatomy-3d.html?'+new URLSearchParams({region:modelRegion??'',scan:region});
 if(extra){
   el('load').textContent='Download and open MRI';
   document.querySelector('.quiz-options').hidden=true;
   if(pack.preview){el('datasetPreview').src=pack.preview;el('datasetPreview').hidden=false;}
   for(const control of document.querySelectorAll('[data-mode]')){
-    if(control.dataset.mode!=='mri')control.hidden=true;
+    if(!supportsMode(control.dataset.mode))control.hidden=true;
   }
 }
 el('atlasRegion').onchange=()=>{
@@ -93,7 +108,7 @@ function restoreQuiz(){
   showQuestion(saved);routeAnatomyCorrection();
 }
 
-const plates = {brain:['brainstem','brain-cross'],spine:['cervical',null],knee:['knee','knee-cross'],cardiac:['heart','heart-cross']};
+
 
 function updatePlate() {
   const [illustrated,cross] = plates[region]??[];
@@ -131,7 +146,7 @@ function drawPlate(key, question=false) {
 }
 
 function setMode(next) {
-  mode=extra?'mri':next;
+  mode=supportsMode(next)?next:'mri';
   const mri=mode==='mri'||mode==='compare';
   if(!mri&&target)endPractice();
   el('mriPanel').hidden=!mri;
@@ -300,7 +315,8 @@ function drawView(view) {
   }
   }
   view.slider.value = cursor[axis];
-  view.title.textContent = (pack.oblique?'Near-':'') + view.name + ' · ' + (cursor[axis]+1) + ' / ' + image.dim[axis];
+  view.title.textContent = (pack.oblique?'Near-':'') + view.name + ' · ' + (cursor[axis]+1) + ' / ' + image.dim[axis]+
+    (Number.isInteger(pack.acquiredAxis)?(axis===pack.acquiredAxis?' · acquired stack':' · reformat'):'');
 }
 
 function render() {
@@ -338,6 +354,9 @@ function select(id) {
       fields.append(heading,detail);
     }
   }
+  const model=Object.entries(ModelAtlas.structures).find(([,mesh])=>mesh.mri?.pack===region&&mesh.mri.label===String(id));
+  el('linked3D').hidden=!model;
+  if(model)el('linked3D').href='./anatomy-3d.html?target='+model[0]+'&scan='+region;
   el('notesPanel').hidden = !labels[id];
   el('inkSelected').hidden=!labels[id];
   el('bookmark').hidden=!labels[id];
@@ -560,7 +579,7 @@ async function open(online) {
       volumes.push({ path:asset.path, file:new Response(buffer), volume:await parse(buffer) });
     }
     const [t1, segmentation] = volumes.map(item => item.volume);
-    if(!segmentation&&region!=='mra')throw Error('This atlas requires its source label volume.');
+    if(!segmentation&&!pack.unlabeled)throw Error('This atlas requires its source label volume.');
     verifyAtlasGrid(t1,segmentation,{oblique:pack.oblique});
     image = t1;mask = segmentation;labels = manifest.labels;anchors = manifest.anchors;
     cursor = pack.anchor ? [...anchors[pack.anchor]] : image.dim.map(n => Math.floor(n/2));
@@ -578,6 +597,7 @@ async function open(online) {
     initLayers();
     routeStructure(false);
     el('views').replaceChildren();
+    if(Number.isInteger(pack.acquiredAxis))views.sort((a,b)=>Number(b.axis===pack.acquiredAxis)-Number(a.axis===pack.acquiredAxis));
     views.forEach(addView);
     el('workspace').hidden = false;el('load').hidden = true;el('remove').hidden = !offline;
     status(offline ? (mask?'Atlas ready. MRI and labels saved for offline use.':'Atlas ready. MRI saved for offline use.') : 'Atlas ready for this session. Browser storage could not save an offline copy.');

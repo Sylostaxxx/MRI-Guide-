@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Anatomy Arcade | MRI Study Lab</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./app-navigation.css"><link rel="stylesheet" href="./registry.css"><link rel="stylesheet" href="./study-v2.css"><link rel="stylesheet" href="./anatomy-3d.css">
+</head><body><main class="model-page">
+<nav data-app-nav="anatomy" aria-label="Primary navigation"></nav>
+<header><h1>3D Anatomy Arcade</h1><p><a href="./">Body Region Library</a> · <a href="./?section=study-center">Study Center</a></p></header>
+<div class="model-workspace">
+<div class="model-main">
+  <div class="model-toolbar">
+    <label>Region <select id="modelRegion"><option value="">Full body</option></select></label>
+    <button id="loadFull">Download all model packs</button>
+    <button id="resetModel">Reset camera</button>
+    <label>View <select id="modelView"><option value="anterior">Anterior</option><option value="posterior">Posterior</option><option value="right">Patient’s right</option><option value="left">Patient’s left</option><option value="superior">Superior</option></select></label>
+  </div>
+  <p id="modelStatus" role="status">Preparing 3D viewer…</p>
+  <section id="modelGame" hidden aria-labelledby="gamePrompt">
+    <div id="modelScore"></div><h2 id="gamePrompt"></h2>
+    <form id="modelAnswer" hidden><label>Structure name <input id="modelAnswerText" autocomplete="off"></label><button>Check name</button></form>
+    <div class="model-toolbar"><button id="modelHint">Show hint</button><button id="modelNext" hidden>Continue</button><button id="modelStop">Exit challenge</button></div>
+    <p id="modelHintText" role="status"></p><p id="modelFeedback" role="status"></p><p id="modelCorrection" hidden></p><div id="modelReview" class="model-toolbar" hidden><button id="modelRetry">Try again</button><button id="modelTeach">Teach me why</button><button id="modelReveal">Show correct anatomy</button></div>
+  </section>
+  <div class="model-visuals">
+    <section id="mriPanel" hidden>
+      <h2>Real MRI</h2><div id="modelImageFrame"></div><p>Separate specimens. Compare anatomical identity.</p>
+      <a id="modelMRIAtlas">Open scrollable MRI atlas</a>
+    </section>
+    <div id="modelStage" aria-label="Interactive anatomical model"></div>
+  </div>
+  <div class="model-toolbar">
+    <label>Zoom <input id="modelZoom" type="range" min="0" max="10" value="3" step=".25"></label>
+    <button id="modelPan" aria-pressed="false">Pan</button>
+  </div>
+</div>
+<aside class="model-sidebar">
+  <details open><summary>Model packs and layers</summary>
+    <label>System filter <select id="modelSystem"><option value="">All systems</option></select></label>
+    <div id="modelPacks"></div><div id="modelLayers"></div>
+    <button id="onlyStructure" disabled>Isolate selected structure</button>
+  </details>
+  <details open><summary>Anatomy games</summary>
+    <label>Challenge <select id="modelGameType">
+      <option value="find">Find It</option><option value="name">Name It</option><option value="speed">Speed Run</option>
+      <option value="layer">Layer Challenge</option><option value="match">3D to MRI Challenge</option>
+    </select></label>
+    <button id="modelStart" disabled>Start challenge</button>
+    <small id="modelAvailability"></small>
+  </details>
+  <details id="modelExplore" open><summary>Structures and notes</summary>
+    <label>Search loaded structures <input id="modelSearch" type="search"></label>
+    <div id="modelResults"></div>
+    <h2 id="modelName">Select a structure</h2><p id="modelDetails"></p>
+    <div id="modelStudy" hidden>
+      <p id="modelLinks"></p>
+      <label>Personal notes <textarea id="modelNote"></textarea></label><button id="modelSaveNote">Save note</button>
+      <button id="modelBookmark" aria-pressed="false">Bookmark structure</button>
+      <button id="modelCompare" hidden>Compare with MRI</button>
+    </div>
+  </details>
+</aside></div>
+<footer><p><a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D, © The Database Center for Life Science</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Indexed meshes preserve source coordinates. This is a single male reference model.</p></footer>
+</main>
+<script src="./app-navigation.js"></script><script src="./atlas/models/manifest.js"></script><script src="./registry-images.js"></script><script src="./registry-image-view.js"></script>
+<script src="./atlas-study.js"></script><script src="./study-store.js"></script><script src="./study-review.js"></script><script src="./study-resume.js"></script>
+<script type="module" src="./anatomy-3d.js"></script></body></html>

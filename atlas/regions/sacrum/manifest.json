@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0137",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Sacrum and SI MRI",
+  "modality": "MRI",
+  "sourceCase": "s0137",
+  "sourceStudy": "mri sacrum-isg",
+  "sequence": "Source sequence code SE; TE 75.46 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane sagittal. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    18,
+    512,
+    512
+  ],
+  "spacingMM": [
+    4.39991742298009,
+    0.5858983751484489,
+    0.5859024754133958
+  ],
+  "affine": [
+    4.3871002197265625,
+    0.03933146595954895,
+    0.021215438842773438,
+    -36.74297332763672,
+    -0.29499998688697815,
+    0.584575891494751,
+    -0.0024080490693449974,
+    -172.92677307128906,
+    -0.1599999964237213,
+    0.0009843120351433754,
+    0.5855132937431335,
+    -32.776268005371094
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Sacrum and SI MRI",
+      "path": "./atlas/regions/sacrum/image.nii.gz",
+      "bytes": 6130691,
+      "sha256": "f98177ed1d478b18b9e3d822f952a2f21de55db483d01c830f3e3800d94de48d",
+      "sourceFile": "s0137/mri.nii.gz",
+      "sourceSha256": "4f9c58cb039afed36539835fcde8187c6c6e67682a77bff2032bd1feba4ec5fe"
+    }
+  ]
+}

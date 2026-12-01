@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0217",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Hip and Pelvis MRI",
+  "modality": "MRI",
+  "sourceCase": "s0217",
+  "sourceStudy": "mri pelvis hip",
+  "sequence": "Source sequence code SE; TE 11.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    448,
+    392,
+    46
+  ],
+  "spacingMM": [
+    0.8482140911865931,
+    0.8482137977479766,
+    6.000052460303218
+  ],
+  "affine": [
+    0.8481003642082214,
+    0.0037312423810362816,
+    0.0949999988079071,
+    -233.32379150390625,
+    -0.003736730432137847,
+    0.8482055068016052,
+    0.0020000000949949026,
+    -182.7020263671875,
+    -0.013377352617681026,
+    -0.00037782505387440324,
+    5.999300003051758,
+    -84.61399841308594
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Hip and Pelvis MRI",
+      "path": "./atlas/regions/hip/image.nii.gz",
+      "bytes": 8704269,
+      "sha256": "e7a9a3456c7e2ca28ba15f60f66644338405827e795d010273432f4add3bda43",
+      "sourceFile": "s0217/mri.nii.gz",
+      "sourceSha256": "cfee2c4516f36da01c1d8c679feafceeb4209ae8029e3562300107eac5940cd3"
+    }
+  ]
+}

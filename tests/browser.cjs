@@ -613,7 +613,7 @@ async function run() {
     await reopened.goto(home+'study-center.html?section=body&part=hand');
     await reopened.getByRole('heading',{name:'Hand and fingers',exact:true}).waitFor();
     await reopened.waitForFunction(()=>document.querySelector('#bodyPartImages img')?.naturalWidth>0);
-    assert.match(await reopened.locator('#bodyPartCoverage').textContent(),/No verified MRI/);
+    assert.match(await reopened.locator('#bodyPartCoverage').textContent(),/Real MRI available/);
     await reopened.locator('#bodyPart').selectOption('long-bones');
     await reopened.getByRole('heading',{name:'Long bones',exact:true}).waitFor();
     assert.equal(await reopened.locator('#bodyPartImages img').count(),5);

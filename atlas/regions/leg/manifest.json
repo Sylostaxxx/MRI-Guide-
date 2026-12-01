@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0057",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Lower Leg MRI",
+  "modality": "MRI",
+  "sourceCase": "s0057",
+  "sourceStudy": "mri lower leg",
+  "sequence": "Source sequence code SE; TE 92.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    512,
+    512,
+    31
+  ],
+  "spacingMM": [
+    0.351562511774647,
+    0.3515624979111765,
+    7.199999443785114
+  ],
+  "affine": [
+    0.35147354006767273,
+    2.2452499859326736e-09,
+    0.16197586059570312,
+    -52.203086853027344,
+    -0.00023638045240659267,
+    0.35140544176101685,
+    0.21513748168945312,
+    -66.73091125488281,
+    -0.007905342616140842,
+    -0.010507399216294289,
+    7.1949615478515625,
+    -329.4472961425781
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Lower Leg MRI",
+      "path": "./atlas/regions/leg/image.nii.gz",
+      "bytes": 6725115,
+      "sha256": "47e09f86155a254b3b47c8acfbf2be1f3966434aeabcbe1a9155e18834bedeb0",
+      "sourceFile": "s0057/mri.nii.gz",
+      "sourceSha256": "f0af52cf48b68f73b96414f45589b4dee80bcf0419a9ac5f1cc7eb184d742c33"
+    }
+  ]
+}

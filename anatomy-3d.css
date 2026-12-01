@@ -1,0 +1,16 @@
+body{margin:0;background:#0c1520;color:#eaf4ff}.model-page{max-width:1440px;margin:auto;padding:16px}
+.model-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,310px);gap:14px}.model-main,.model-sidebar{min-width:0}
+.model-sidebar details,#modelGame{background:#152538;border:1px solid #405d74;border-radius:10px;padding:12px;margin-bottom:10px}.model-sidebar summary{cursor:pointer;font-weight:700;min-height:44px}
+.model-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.model-toolbar button{min-height:44px}
+.model-visuals{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.model-visuals:has(#mriPanel:not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
+#modelStage{min-height:clamp(360px,58vh,650px);position:relative;background:#0a121d radial-gradient(ellipse at center,#1b3146,#0a121d 74%);border:1px solid #3a5269;border-radius:12px;overflow:hidden}
+#modelStage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+#modelPacks>div,#modelLayers>div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #425870}
+#modelPacks button{min-height:44px;font-size:.9rem}#modelLayers input[type=range]{width:85px}
+#modelResults{display:flex;flex-wrap:wrap;gap:5px;max-height:150px;overflow:auto;margin:.5rem 0}#modelResults button{min-height:44px}
+#modelName,#gamePrompt{margin:.4rem 0}#modelHintText,#modelCorrection{color:#ffdf91}
+#modelFeedback[data-result=correct]{color:#9cf0c9;border-left:4px solid #53de9f;padding:6px}#modelFeedback[data-result=wrong]{color:#ffb6bd;border-left:4px solid #ee687b;padding:6px}
+#modelImageFrame img{max-width:100%}footer{margin-top:18px;color:#b9cde1}
+@media(max-width:760px){.model-workspace,.model-visuals:has(#mriPanel:not([hidden])){grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#modelPacks{max-height:235px;overflow:auto;padding-right:4px}#modelStudy textarea{display:block;width:100%;min-height:72px}#modelLinks{display:flex;gap:8px;flex-wrap:wrap}

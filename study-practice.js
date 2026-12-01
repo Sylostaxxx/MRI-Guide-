@@ -293,7 +293,11 @@
     const since = get('since').value ? new Date(get('since').value+'T00:00:00').getTime() : 0;
     const min = Number(get('minMisses').value);
     const topic = get('troubleTopic').value.toLowerCase().trim();
-    const all = [...pool,...StudyVariants.variants].map(q=>[q,stats.get(q.id),records.get('bookmark:'+q.id)?.value.bookmarked]);
+    const modelQuestions=Object.entries(globalThis.ModelAtlas?.structures??{}).map(([id,item])=>({
+      id:'model-'+id.toLowerCase(),topic:item.name,subject:'Anatomy',category:'physical',
+      options:[],model:id,stem:'3D identification · '+item.region,references:[],difficulty:'Beginner'
+    }));
+    const all = [...pool,...StudyVariants.variants,...modelQuestions].map(q=>[q,stats.get(q.id),records.get('bookmark:'+q.id)?.value.bookmarked]);
     function matches(q,s,bookmarked) {
       if(bySubject==='Lower Extremity'&&!LowerExtremity.matches(q,get('troubleLower').value))return false;
       if (bySubject!=='Mixed Practice'&&bySubject!=='Lower Extremity'&&subject(q)!==bySubject) return false;
@@ -317,7 +321,7 @@
       const date = s?.last ? new Date(s.last).toLocaleDateString() : 'No attempts yet';
       const heading = node('h3',q.topic);
       const controls = node('div');controls.className = 'controls';
-      controls.append(link('Retry Question','./practice.html?retry='+encodeURIComponent(q.id)));
+      controls.append(link('Retry Question',q.model?'./anatomy-3d.html?target='+q.model:'./practice.html?retry='+encodeURIComponent(q.id)));
       if (related(q)) controls.append(link(q.image?'Open Anatomy Image':StudyContentMap.lessonFor(q)?'Open Physics Lesson':'Open Reference',related(q)));
       controls.append(button(bookmarked?'Remove bookmark':'Bookmark Question',run(async()=>{
         const record = {id:'bookmark:'+q.id,value:{bookmarked:!bookmarked},at:Date.now()};
@@ -326,7 +330,8 @@
       const details = node('details');
       details.append(node('summary','Review Explanation'));
       const lastMiss = attempts.filter(a=>a.question===q.id&&!a.correct).sort((a,b)=>b.at-a.at)[0];
-      details.append(explanation(q,lastMiss));
+      if(q.model)details.append(node('p',q.stem),link('Study the source mesh and its relationships','./anatomy-3d.html?target='+q.model));
+      else details.append(explanation(q,lastMiss));
       const note = node('details');
       const field = node('textarea');field.className = 'study-note';field.rows = 3;field.setAttribute('aria-label','Personal note for '+q.topic);
       const saved = node('p');saved.setAttribute('role','status');

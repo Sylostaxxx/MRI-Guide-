@@ -15,8 +15,11 @@
       ['lumbar','Lumbar spine','Discs; facet joints; lateral recesses; foramina; conus and cauda equina.','lumbar'],
       ['sacrum','Sacrum and SI joints','Sacral segments and foramina; bilateral sacroiliac joints; adjacent iliac and sacral marrow.'],
       ['chest','Chest and lungs','Ribs and sternum; pleura and lungs; mediastinum; diaphragm; chest wall and breast.','','lungs'],
+      ['breast','Breast','Breast tissue and the adjacent chest wall. The available MRI provides one acquisition.'],
       ['heart','Heart and great vessels','Cardiac chambers; valves; septa; outflow tracts and great vessels. The MRI pack is limited to the left atrial region.','cardiac','heart'],
       ['abdomen','Abdomen','Liver and biliary tree; pancreas; spleen; kidneys and adrenals; bowel; aorta and vena cava.','','liver'],
+      ['liver','Liver','Liver anatomy in the acquired abdominal field; a dedicated liver protocol is pending.','','liver'],
+      ['kidneys','Kidneys','Renal anatomy in the acquired abdominal field; a dedicated renal protocol is pending.','','kidney'],
       ['prostate','Prostate','Peripheral and transition zones on an oblique axial T2 acquisition.','prostate'],
       ['pelvis','Pelvis','Bladder and rectum; reproductive organs; pelvic floor; pelvic bones and neurovascular structures.','','uterus']]],
     ['Upper limb',[
@@ -65,7 +68,8 @@
     select.append(optgroup);
   }
   function render(){
-    const [id,title,description,pack,plate,focus,lower]=rows.get(select.value);
+    const [id,title,description,legacyPack,plate,focus,lower]=rows.get(select.value);
+    const pack=globalThis.AtlasCoverage?.byRegion[id]?.pack||legacyPack;
     el('bodyPartTitle').textContent=title;
     el('bodyPartDescription').textContent=description;
     el('bodyPartCoverage').textContent=pack?'Real MRI available in the linked atlas.':plate?'Illustrated anatomy reference. Real MRI not yet available. No verified MRI pack is linked for this region.':'Real MRI not yet available. Anatomy text reference.';

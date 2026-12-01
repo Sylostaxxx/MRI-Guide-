@@ -26,7 +26,7 @@
     practiceTools:[
       ['Endless Practice','./practice.html','Continue your adaptive practice session.'],
       ['ARRT / ARMRIT Mock Exams','./registry.html','Open timed exams, tutor practice, and saved results.'],
-      ['Real MRI Anatomy Quizzes','./?section=study-center&quiz=anatomy#subjectQuizzes','Choose a verified MRI dataset for identification practice.'],
+      ['Anatomy Quizzes','./?section=study-center&quiz=anatomy#subjectQuizzes','Practice on verified MRI and selectable 3D models.'],
       ['Trouble Questions','./practice.html?view=trouble','Review misses and revisit guided explanations.'],
       ['Flashcards','./?section=practice','Review cards and take a pre-study quiz.'],
       ['Subject Quizzes','#subjectQuizzes','Choose from the available question bank.']
@@ -34,11 +34,11 @@
   };
   const regionalGroups=[
     ['Brain & Head','./atlas/cerebra-preview.webp','Brain MRI available',['brain','face','neck','iac','inner-ear','orbits','sinus','mrv']],
-    ['Spine','./atlas/plates/cervical.webp','Cervical and upper thoracic MRI available',['cervical','thoracic','lumbar','sacrum']],
-    ['Upper Extremities','./atlas/plates/hand-bones.webp','Illustrations and references',['shoulder','arm','elbow','forearm','wrist','hand']],
-    ['Lower Extremities','./atlas/plates/knee.webp','Knee MRI available',['hip','thigh','knee','leg','ankle','foot']],
-    ['Abdomen & Pelvis','./atlas/plates/liver.webp','Illustrations and references',['abdomen','pelvis','prostate']],
-    ['Chest & Cardiac','./atlas/plates/heart.webp','Partial cardiac MRI available',['chest','heart']]
+    ['Spine','./atlas/plates/cervical.webp','Cervical, thoracic, lumbar and sacral MRI',['cervical','thoracic','lumbar','sacrum']],
+    ['Upper Extremities','./atlas/plates/hand-bones.webp','Real MRI and illustrated references',['shoulder','arm','elbow','forearm','wrist','hand']],
+    ['Lower Extremities','./atlas/plates/knee.webp','Hip, thigh, knee, lower leg and ankle MRI',['hip','thigh','knee','leg','ankle','foot']],
+    ['Abdomen & Pelvis','./atlas/plates/liver.webp','Abdominal, hip and prostate MRI',['abdomen','liver','kidneys','pelvis','prostate']],
+    ['Chest & Cardiac','./atlas/plates/heart.webp','Chest, breast and partial cardiac MRI',['chest','heart','breast']]
   ];
   const rows=new Map(BodyIndex.groups.flatMap(([,entries])=>entries.map(row=>[row[0],row])));
   function renderAnatomy(){
@@ -82,7 +82,8 @@
       img.src=asset;img.alt='';img.loading='lazy';caption.append(node('strong',title),node('small',coverage));summary.append(img,caption);
       const list=node('ul');list.className='region-list';
       for(const id of ids){
-        const [,name,,pack,plate]=rows.get(id);
+        const [,name,,legacyPack,plate]=rows.get(id);
+        const pack=AtlasCoverage.byRegion[id]?.pack||legacyPack;
         const href=pack?'./brain-atlas.html?region='+pack:'./study-center.html?section=body&part='+id;
         const entry=node('li');
         entry.append(link(name,href),node('small',pack?AtlasCoverage.states[AtlasCoverage.byRegion[id]?.state??'available']:plate?'Illustrated reference · Real MRI not yet available':'Text reference · Real MRI not yet available'));
