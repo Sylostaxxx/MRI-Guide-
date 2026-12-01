@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0072",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Distal Upper Arm MRI",
+  "modality": "MRI",
+  "sourceCase": "s0072",
+  "sourceStudy": "mri upper arm",
+  "sequence": "Source sequence code SE; TE 97.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane coronal. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    648,
+    23,
+    768
+  ],
+  "spacingMM": [
+    0.3255208509960991,
+    3.9600080453796487,
+    0.32552083506252194
+  ],
+  "affine": [
+    0.31742241978645325,
+    -0.7725372314453125,
+    -0.03426378592848778,
+    18.247573852539062,
+    0.05463797599077225,
+    3.801483154296875,
+    -0.0729980617761612,
+    63.78043746948242,
+    0.04713303968310356,
+    0.7959747314453125,
+    0.3153745234012604,
+    -144.7598114013672
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Distal Upper Arm MRI",
+      "path": "./atlas/regions/arm/image.nii.gz",
+      "bytes": 10332301,
+      "sha256": "41d5492ac8bc4960a452b64d6a19f1c07aceef7585c64c22d30b9b7e81b789c4",
+      "sourceFile": "s0072/mri.nii.gz",
+      "sourceSha256": "e83aec095e2c2cbef0a7339799e0fe9e0c504b62a3677e6352d0db5090eec651"
+    }
+  ]
+}

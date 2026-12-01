@@ -13,6 +13,7 @@
   function saveNote(id,value){localStorage.setItem(noteKey(id),value);}
   function link(id){
     const [pack,structure]=id.split(':');
+    if(pack==='model')return './anatomy-3d.html?target='+encodeURIComponent(structure);
     return './brain-atlas.html?'+new URLSearchParams({region:regions[pack],label:structure});
   }
   function savedBookmarks(){
@@ -21,7 +22,7 @@
       const key=localStorage.key(i);
       if(!key.startsWith(bookmarkPrefix))continue;
       const id=key.slice(bookmarkPrefix.length), [pack,label]=id.split(':');
-      if(Object.hasOwn(regions,pack)&&/^\d+$/.test(label))records.push({id,name:localStorage.getItem(key)});
+      if((Object.hasOwn(regions,pack)&&/^\d+$/.test(label))||(pack==='model'&&/^FMA\d+$/.test(label)))records.push({id,name:localStorage.getItem(key)});
     }
     return records.sort((a,b)=>a.name.localeCompare(b.name));
   }

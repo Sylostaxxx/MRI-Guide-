@@ -1,5 +1,6 @@
 (() => {
   const packs={
+    ...(globalThis.RegionalMRI??{}),
     iac:{id:'iac1',title:'IAC / CPA MRI Atlas',cache:'mri-iac-atlas-1',path:'atlas/iac/manifest.json',
       intro:'Explore an axial high-resolution T2 study from a vestibular schwannoma case.',
       anchor:2,label:'Source contour',coordinates:'RAS',preview:'./atlas/iac/preview.webp'},
@@ -11,7 +12,7 @@
       anchor:2,label:'MSD source label',coordinates:'RAS',preview:'./atlas/prostate/preview.webp',oblique:true},
     mra:{id:'mra1',title:'Intracranial MRA',cache:'mri-intracranial-mra-1',path:'atlas/mra/manifest.json',
       intro:'Explore a processed MR angiography teaching volume. The publisher does not specify the acquisition technique.',
-      anchor:null,label:'',coordinates:'RAS',oblique:true}
+      anchor:null,label:'',coordinates:'RAS',oblique:true,unlabeled:true}
   };
   const states={available:'Verified real MRI available',partial:'Verified real MRI available · partial coverage',
     acquired:'Dataset acquired, validation pending',candidate:'Dataset source identified, download pending',
@@ -50,6 +51,23 @@
     ['long-bones','Long bones','partial','knee','A single knee acquisition shows part of the distal femur and adjacent bones. Dedicated shaft coverage pending.'],
     ['soft-tissues','Superficial soft tissues','missing'],['specialized','Other specialized examinations','missing']
   ].map(([id,name,state,pack='',limit='No suitable acquisition integrated.'])=>({id,name,state,pack,limit}));
+  const regional=globalThis.RegionalMRI??{};
+  for(const target of targets){
+    if(regional[target.id]){
+      target.pack=target.id;
+      target.state=['arm','thoracic','sacrum','chest'].includes(target.id)?'partial':'available';
+      target.limit='One source acquisition. '+regional[target.id].intro+' No validated masks.';
+    }
+  }
+  const shared={si:['sacrum','Sacrum and SI source protocol. Extent needs further dedicated review.'],
+    hindfoot:['ankle','Part of the ankle acquisition. Full dedicated hindfoot study pending.'],
+    liver:['abdomen','Visible in the abdominal acquisition. Dedicated liver examination pending.'],
+    kidneys:['abdomen','Visible in the abdominal acquisition. Dedicated renal study pending.'],
+    pelvis:['hip','Hip/pelvis acquisition and a separate prostate T2 series. General pelvic organ protocol pending.']};
+  for(const target of targets){
+    const assignment=shared[target.id];
+    if(assignment&&regional[assignment[0]])Object.assign(target,{state:'partial',pack:assignment[0],limit:assignment[1]});
+  }
   const byRegion=Object.fromEntries(targets.map(row=>[row.id,row]));
   const route=pack=>'./brain-atlas.html?region='+encodeURIComponent(pack);
   globalThis.AtlasCoverage={packs,states,targets,byRegion,route};

@@ -65,7 +65,8 @@
     select.append(optgroup);
   }
   function render(){
-    const [id,title,description,pack,plate,focus,lower]=rows.get(select.value);
+    const [id,title,description,legacyPack,plate,focus,lower]=rows.get(select.value);
+    const pack=globalThis.AtlasCoverage?.byRegion[id]?.pack||legacyPack;
     el('bodyPartTitle').textContent=title;
     el('bodyPartDescription').textContent=description;
     el('bodyPartCoverage').textContent=pack?'Real MRI available in the linked atlas.':plate?'Illustrated anatomy reference. Real MRI not yet available. No verified MRI pack is linked for this region.':'Real MRI not yet available. Anatomy text reference.';

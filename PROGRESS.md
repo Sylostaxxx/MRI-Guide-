@@ -1,5 +1,11 @@
 # MRI Study Lab progress
 
+## Regional MRI and 3D Anatomy Arcade
+
+- Added 15 individually downloadable MRI acquisitions in the shared viewer. Coverage spans 23 distinct volumes with 19 relevant, 14 partial, and 16 missing targets.
+- Added 460 named BodyParts3D mappings across all 11 systems, with shared-coordinate layers and five challenge modes. The left thalamus and left atrium connect existing source-verified MRI markers to 3D. No new region-specific MRI grading was added.
+- See [MRI-COVERAGE.md](MRI-COVERAGE.md) for per-system counts, licenses, source limitations and outstanding work.
+
 ## Real MRI coverage expansion
 
 - Added scrollable IAC/CPA high-resolution T2, lumbar T2 SPACE, and prostate T2 acquisitions with source masks and per-pack downloads. Intracranial MRA now opens in the shared viewer, with the existing projection linked from it.

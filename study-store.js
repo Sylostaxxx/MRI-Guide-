@@ -42,7 +42,7 @@
   }
   const str = value => typeof value === 'string' && value.length > 0;
   const object = value => value && typeof value === 'object' && !Array.isArray(value);
-  const modes = ['continuous','lesson','retry','legacy-tutor'];
+  const modes = ['continuous','lesson','retry','legacy-tutor','anatomy-3d'];
   const indexes = values => Array.isArray(values) && values.every(n => Number.isInteger(n) && n >= 0);
   function validAttempt(a) {
     return object(a) && [a.id,a.question,a.version,a.topic,a.subject,a.session].every(str) &&
@@ -70,6 +70,10 @@
             (value.limit!==undefined&&(!Number.isInteger(value.limit)||value.limit<0)) ||
             !Number.isFinite(value.elapsed) || value.elapsed < 0 || !str(value.subject) || !str(value.difficulty) ||
             !['paused','ended','hint'].every(field=>typeof value[field] === 'boolean')) throw Error('Invalid saved session.');
+      } else if(row.id==='model-last-answer'){
+        if(!str(value.id)||!/^FMA\d+$/.test(value.target)||!value.revealed||
+          !Number.isInteger(value.number)||value.number<1||!Number.isInteger(value.tries)||value.tries<1||
+          !['find','name','speed','layer','match'].includes(value.type)||!Array.isArray(value.recent))throw Error('Invalid anatomy game record.');
       } else if (row.id === 'reset') {
         if (!Number.isFinite(value.at)) throw Error('Invalid mastery reset.');
       } else if (/^lesson:[a-z0-9-]+$/.test(row.id)) {

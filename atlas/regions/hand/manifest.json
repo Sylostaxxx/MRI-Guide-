@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0078",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Hand and Fingers MRI",
+  "modality": "MRI",
+  "sourceCase": "s0078",
+  "sourceStudy": "mri hand both",
+  "sequence": "Source sequence code SE; TE 10.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    384,
+    264,
+    74
+  ],
+  "spacingMM": [
+    0.36458334134774556,
+    0.36458333934593457,
+    3.3000063227150327
+  ],
+  "affine": [
+    0.3600110411643982,
+    -1.517310721510512e-08,
+    0.5209884643554688,
+    -139.77386474609375,
+    0.0019926526583731174,
+    0.3643648028373718,
+    -0.1128082275390625,
+    -105.00638580322266,
+    -0.05752471089363098,
+    0.012621480971574783,
+    3.2566680908203125,
+    -88.33944702148438
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Hand and Fingers MRI",
+      "path": "./atlas/regions/hand/image.nii.gz",
+      "bytes": 7849820,
+      "sha256": "37e4f4eb110daaccfb0e2414dcbd5f6ee5355a9d860356f93aa7e71551aa7c92",
+      "sourceFile": "s0078/mri.nii.gz",
+      "sourceSha256": "cf9b235e9b86339b0c333a4ac1951480eac53dba577e2cd2b245e106d973281b"
+    }
+  ]
+}

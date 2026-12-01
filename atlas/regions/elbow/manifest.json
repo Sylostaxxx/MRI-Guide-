@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0076",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Elbow MRI",
+  "modality": "MRI",
+  "sourceCase": "s0076",
+  "sourceStudy": "mri elbow",
+  "sequence": "Source sequence code SE; TE 11.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    320,
+    320,
+    29
+  ],
+  "spacingMM": [
+    0.3750000093282368,
+    0.37500001115484904,
+    3.599996918275207
+  ],
+  "affine": [
+    0.3736675977706909,
+    0.007827220484614372,
+    -0.2937455177307129,
+    -56.14385986328125,
+    -0.008429751731455326,
+    0.37483879923820496,
+    -0.06776142120361328,
+    -52.64814758300781,
+    0.03043801337480545,
+    0.0077212415635585785,
+    3.587352752685547,
+    -41.17300796508789
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Elbow MRI",
+      "path": "./atlas/regions/elbow/image.nii.gz",
+      "bytes": 3220523,
+      "sha256": "9e8af4add587254224940bb58b5d843fbc5bf427d3bc354686c9368082c3b312",
+      "sourceFile": "s0076/mri.nii.gz",
+      "sourceSha256": "07f54c766a80303e070e9c200d7b56f9487e7ab2a7d22fd983671ac124be6fd4"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0069",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Wrist MRI",
+  "modality": "MRI",
+  "sourceCase": "s0069",
+  "sourceStudy": "mri wrist",
+  "sequence": "Source sequence code IR; TE 60.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane coronal. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    864,
+    20,
+    864
+  ],
+  "spacingMM": [
+    0.27777780600271856,
+    2.7499973230528454,
+    0.27777781013873576
+  ],
+  "affine": [
+    0.27744776010513306,
+    0.13364791870117188,
+    -0.001002526842057705,
+    -88.21024322509766,
+    -0.01353088952600956,
+    2.7440643310546875,
+    -0.012227022089064121,
+    -78.8261947631836,
+    0.00040613909368403256,
+    0.12138557434082031,
+    0.2775067687034607,
+    -148.67652893066406
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Wrist MRI",
+      "path": "./atlas/regions/wrist/image.nii.gz",
+      "bytes": 5788065,
+      "sha256": "af917f0fb72c770dd9db9f96196a73df315d729388d4273b7dce0608d446b419",
+      "sourceFile": "s0069/mri.nii.gz",
+      "sourceSha256": "18f63c3af3c6aa4b55c99d2cbe45cba764566bfd51912dfec4afb0ddddf88adc"
+    }
+  ]
+}

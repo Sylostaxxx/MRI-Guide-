@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0085",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Thigh MRI",
+  "modality": "MRI",
+  "sourceCase": "s0085",
+  "sourceStudy": "mri upper leg",
+  "sequence": "Source sequence code SE; TE 11.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane axial. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    320,
+    290,
+    41
+  ],
+  "spacingMM": [
+    0.7187500009530173,
+    0.7187500063437473,
+    3.600004951128111
+  ],
+  "affine": [
+    0.718680202960968,
+    -1.5093448268999055e-08,
+    -0.0501708984375,
+    -41.47417449951172,
+    -0.00041081354720517993,
+    0.7181451916694641,
+    -0.14764118194580078,
+    -118.44416809082031,
+    0.010008045472204685,
+    0.029479743912816048,
+    3.5966262817382812,
+    -75.05167388916016
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Thigh MRI",
+      "path": "./atlas/regions/thigh/image.nii.gz",
+      "bytes": 4601793,
+      "sha256": "716a936bf65a32bf405e652d777db6f4568c73ccfc1f0a476e28ef55cb3a79d3",
+      "sourceFile": "s0085/mri.nii.gz",
+      "sourceSha256": "3d8c4abe8d62639dcdd0ae11e7419b032aa8d95ec1748000e95c22a75b891f6e"
+    }
+  ]
+}

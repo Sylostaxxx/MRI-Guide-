@@ -30,3 +30,7 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.58.2
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: node tests/browser.cjs ${{ matrix.browser }}
+      - if: matrix.browser == 'chromium'
+        run: node tests/arcade-browser.cjs
+      - if: matrix.browser == 'chromium'
+        run: node tests/regional-browser.cjs

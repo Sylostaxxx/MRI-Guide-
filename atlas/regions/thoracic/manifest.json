@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0088",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Thoracic Spine MRI",
+  "modality": "MRI",
+  "sourceCase": "s0088",
+  "sourceStudy": "mri thoracic spine",
+  "sequence": "Source sequence code SE; TE 93.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane sagittal. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    15,
+    768,
+    768
+  ],
+  "spacingMM": [
+    3.3000005306827074,
+    0.2865000069141388,
+    0.28650000956289234
+  ],
+  "affine": [
+    3.2973995208740234,
+    5.5581000956220206e-14,
+    -0.011372814886271954,
+    -21.29509162902832,
+    0.0,
+    0.2865000069141388,
+    1.402990462522069e-12,
+    -166.8201904296875,
+    0.13099581003189087,
+    -1.4018444608257519e-12,
+    0.2862741947174072,
+    -188.92979431152344
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Thoracic Spine MRI",
+      "path": "./atlas/regions/thoracic/image.nii.gz",
+      "bytes": 9351566,
+      "sha256": "6c10004221360d4d24bc4534c4efdcbb5adb5038b9b89cb8129dcfeea99dc71a",
+      "sourceFile": "s0088/mri.nii.gz",
+      "sourceSha256": "a3037af622762bfd7a085355e805d29838de9acf47b9b0e7e5aa6efda9329c49"
+    }
+  ]
+}

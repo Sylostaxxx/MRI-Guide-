@@ -1,7 +1,11 @@
-const CACHE = 'mri-study-lab-shell-21';
+const CACHE = 'mri-study-lab-shell-22';
 const ROOT = new URL(self.registration.scope);
-importScripts('./anatomy-plates.js','./quiz-assets.js','./registry-images.js');
+importScripts('./regional-mri.js','./anatomy-plates.js','./quiz-assets.js','./registry-images.js');
 const FILES = [
+  './regional-mri.js',
+  ...Object.values(self.RegionalMRI).flatMap(pack=>['./'+pack.path,pack.preview]),
+  './anatomy-3d.html','./anatomy-3d.css','./anatomy-3d.js','./anatomy-mesh-view.js',
+  './atlas/models/manifest.js','./vendor/three.module.min.js',
   './atlas-coverage.js',
   './atlas/iac/manifest.json', './atlas/iac/preview.webp',
   './atlas/lumbar/manifest.json', './atlas/lumbar/preview.webp',

@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0202",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Chest MRI",
+  "modality": "MRI",
+  "sourceCase": "s0202",
+  "sourceStudy": "mri chest",
+  "sequence": "Source sequence code SE; TE 30.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "RAS+ native grid; closest acquired plane coronal. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    320,
+    34,
+    320
+  ],
+  "spacingMM": [
+    1.5,
+    7.6999969482421875,
+    1.5
+  ],
+  "affine": [
+    1.5,
+    0.0,
+    0.0,
+    -238.5,
+    0.0,
+    7.6999969482421875,
+    0.0,
+    -79.152099609375,
+    0.0,
+    0.0,
+    1.5,
+    -276.1695861816406
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Chest MRI",
+      "path": "./atlas/regions/chest/image.nii.gz",
+      "bytes": 3709529,
+      "sha256": "1cb8c2fbb9b78cad230024d7e9a625f625cf720eca3c4a0b5a95672e986b2b77",
+      "sourceFile": "s0202/mri.nii.gz",
+      "sourceSha256": "55180f040ff7ee2459a43944e333f4f791d362432e1aee17d8b4a75ec943cf98"
+    }
+  ]
+}

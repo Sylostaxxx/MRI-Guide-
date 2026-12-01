@@ -1,0 +1,51 @@
+{
+  "id": "ts-mri-s0091",
+  "source": "https://doi.org/10.5281/zenodo.11367005",
+  "attribution": "Jakob Wasserthal and Tugba Akinci D\u2019Antonoli, University Hospital of Basel, TotalSegmentator MRI dataset v1.0.0.",
+  "license": "CC BY-NC-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+  "region": "Ankle MRI",
+  "modality": "MRI",
+  "sourceCase": "s0091",
+  "sourceStudy": "mri ankle",
+  "sequence": "Source sequence code SE; TE 79.00 ms. Weighting and contrast preparation not independently confirmed.",
+  "orientation": "Near-RAS oblique native grid; closest acquired plane coronal. The other views are voxel-plane reformats.",
+  "processing": "Axis permutation or flip when required. No interpolation, cropping or intensity remapping. Fresh NIfTI header.",
+  "labelsNote": "The source series is included for anatomy browsing. No validated regional segmentation or game markers are supplied with this pack.",
+  "dimensions": [
+    384,
+    27,
+    384
+  ],
+  "spacingMM": [
+    0.3906250103594083,
+    3.9000005945173064,
+    0.39062500594510213
+  ],
+  "affine": [
+    0.3628687262535095,
+    1.4430198669433594,
+    0.004933197516947985,
+    -49.52073287963867,
+    -0.14461737871170044,
+    3.6207733154296875,
+    0.012378196232020855,
+    -17.98707389831543,
+    -1.7737930013694836e-09,
+    -0.13303720951080322,
+    0.39039766788482666,
+    -99.12157440185547
+  ],
+  "labels": {},
+  "anchors": {},
+  "volumes": [
+    {
+      "title": "Ankle MRI",
+      "path": "./atlas/regions/ankle/image.nii.gz",
+      "bytes": 4420343,
+      "sha256": "c7c9e41097dc8f4c712c846c2d902b97c49a32eff59c8de92ff561c4bd9252de",
+      "sourceFile": "s0091/mri.nii.gz",
+      "sourceSha256": "502a1e20aa9b9646f3dfaefea4e41808bdad85a11172d0ee62ca75116d95fc96"
+    }
+  ]
+}
