@@ -19,7 +19,13 @@
   }
   const settings=document.createElement('a');
   settings.className='settings-link';settings.href='./?section=settings';settings.textContent='Settings';
-  nav.append(settings);
+  const shortcuts=document.createElement('div');
+  shortcuts.className='app-shortcuts';
+  for(const [label,url] of [['3D Arcade','./anatomy-3d.html'],['All Features','./?section=features']]){
+    const shortcut=document.createElement('a');
+    shortcut.href=url;shortcut.textContent=label;shortcuts.append(shortcut);
+  }
+  shortcuts.append(settings);nav.append(shortcuts);
   const crumbs=document.createElement('nav');
   crumbs.className='breadcrumbs';crumbs.setAttribute('aria-label','Breadcrumb');
   if(nav.classList.contains('study-chrome'))crumbs.classList.add('study-chrome');

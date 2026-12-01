@@ -24,6 +24,7 @@
       ['Physics Reference','./?section=physics&tool=physics','Review parameter relationships and the sequence chart.']
     ],
     practiceTools:[
+      ['3D Anatomy Arcade','./anatomy-3d.html','Play five anatomy games using selectable 3D models.'],
       ['Endless Practice','./practice.html','Continue your adaptive practice session.'],
       ['ARRT / ARMRIT Mock Exams','./registry.html','Open timed exams, tutor practice, and saved results.'],
       ['Anatomy Quizzes','./?section=study-center&quiz=anatomy#subjectQuizzes','Practice on verified MRI and selectable 3D models.'],
@@ -179,7 +180,35 @@
       host.append(node('p',done+' of '+chapters.size+' lessons completed.'));
     }catch{host.append(node('p','Lesson progress is unavailable on this device.'));}
   }
+  function renderDirectory(){
+    const host=get('featureDirectory');
+    if(host.children.length)return;
+    const groups=[
+      ['Anatomy',[
+        ['3D Anatomy Arcade','./anatomy-3d.html','Explore 11 systems or play five anatomy games.'],
+        ['Body Region Library','./','Browse the MRI atlas, illustrations and organ systems.'],
+        ['Real MRI Atlas','./brain-atlas.html','Open the brain atlas and switch to other MRI packs.'],
+        ['Pathology Explorer','./study-center.html?section=pathology','Review imaging findings and clinical context.'],
+        ['Lower-extremity library','./study-center.html?section=lower','Find regional anatomy and MRI protocols.'],
+        ['Schematic brain exercise','./?section=anatomy&tool=atlas','Practice on an interactive brain diagram.']
+      ]],
+      ['Clinical',tools.clinicalTools],['Physics',tools.physicsTools],
+      ['Study Center',[...tools.practiceTools.map(([name,url,summary])=>[name,url==='#subjectQuizzes'?'./?section=study-center#subjectQuizzes':url,summary]),
+        ['Sequence Recognition','./practice.html?focus=sequence','Practice identifying MRI sequences.']]],
+      ['My work and settings',[
+        ['Resume Studying','./?section=study-center#resumeStudy','Continue your last saved activity.'],
+        ['Notes and bookmarks','./?section=study','Open your saved study materials.'],
+        ['MRI downloads','./brain-atlas.html?panel=downloads','Download and manage offline MRI packs.'],
+        ['Backup and restore','./?section=settings','Export or restore your study data.']
+      ]]
+    ];
+    for(const [title,cards] of groups){
+      const group=node('section');const grid=node('div');grid.className='dashboard-grid';
+      grid.append(...cards.map(card=>tile(...card)));group.append(node('h2',title),grid);host.append(group);
+    }
+  }
   function refresh(page){
+    if(page==='featuresHome')renderDirectory();
     for(const [id,cards] of Object.entries(tools)){
       const grid=get(id);
       if(!grid.children.length)grid.append(...cards.map(card=>tile(...card)));

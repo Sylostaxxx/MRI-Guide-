@@ -35,7 +35,7 @@ const settings=read(prefsKey)??{hidden:[],opacity:{}};
 const hidden=new Set(Array.isArray(settings.hidden)?settings.hidden:[]);
 const opacity=settings.opacity??{};
 const defaultOpacity=layer=>layer==='Skin'?.16:1;
-let selected='', isolated='', picking=new Map(), game=null, timer=0, busy=false;
+let selected='', isolated='', picking=new Map(), game=null, timer=0, busy=false, launching=false, initialized=false;
 let viewer;
 try{viewer=meshViewer(el('modelStage'),pick);}
 catch{report('This device did not provide WebGL 2. MRI and illustrated anatomy remain available.');}
@@ -95,7 +95,7 @@ function render(){
     for(const part of structures[focused].parts)if(style.has(part))style.set(part,{color:0xffcf64,opacity:1,shine:true});
   }
   viewer?.display(style);
-  el('modelStart').disabled=!viewer||!gamePool(el('modelGameType').value).length||!!game;
+  el('modelStart').disabled=!viewer||!initialized||launching||!!game;
   el('modelAvailability').textContent=gamePool(el('modelGameType').value).length+' selectable targets in the current scope.';
   el('onlyStructure').disabled=!selected||!!game;
   if(!game)updateChoices(eligible);
@@ -287,11 +287,30 @@ function finish(message=''){
   render();
 }
 function startTimer(){clearInterval(timer);if(game?.deadline)timer=setInterval(tick,250);}
-el('modelStart').onclick=()=>{
+el('modelStart').onclick=async()=>{
+  const status=el('arcadeLaunchStatus');
   const type=el('modelGameType').value;
+  if(!gamePool(type).length){
+    launching=true;render();
+    const starter=type==='match'?'nervous':'skeletal';
+    status.textContent='Opening the '+names[starter].toLowerCase()+' model pack…';
+    isolated='';el('modelSystem').value=starter;el('modelRegion').value='';
+    for(const [,item] of entries){
+      if(item.system!==starter)continue;
+      hidden.delete(item.layer);opacity[item.layer]=Math.max(.28,Number(opacity[item.layer]??defaultOpacity(item.layer)));
+    }
+    await loadPack(starter,true);
+    launching=false;refreshLayers();render();fit();
+    if(!gamePool(type).length){
+      status.textContent=el('modelStatus').textContent;
+      return;
+    }
+  }
+  status.textContent='';
   selected='';game={id:crypto.randomUUID(),type,number:0,right:0,answered:0,streak:0,assisted:0,recent:[],
     scope:filters(),deadline:type==='speed'?Date.now()+60000:null};
-  advance();startTimer();
+  await advance();startTimer();
+  if(game)el('modelGame').scrollIntoView({block:'start'});
 };
 el('modelHint').onclick=()=>{
   if(game&&!game.revealed&&game.hints<3){
@@ -362,7 +381,7 @@ async function begin(){
     if(saved.scope){el('modelRegion').value=saved.scope.region;el('modelSystem').value=saved.scope.system;}
     showGame();fit();startTimer();
   }
-  render();
+  initialized=true;render();
 }
 begin();
 if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('./sw.js').catch(console.warn);
