@@ -16,11 +16,16 @@ export function meshViewer(host, onPick) {
   const meshes=new Map(), focus=new THREE.Vector3(0,-90,810);
   const offset=new THREE.Vector3(), ray=new THREE.Raycaster(), pointer=new THREE.Vector2();
   let theta=-Math.PI/2, phi=0, distance=3100, zoom=1, pan=false, gesture=null;
+  let frame=0;
   const draw=()=>{
-    const c=Math.cos(phi);
-    camera.position.set(distance/zoom*Math.cos(theta)*c,distance/zoom*Math.sin(theta)*c,distance/zoom*Math.sin(phi));
-    camera.position.add(focus).add(offset);camera.lookAt(focus.clone().add(offset));
-    renderer.render(scene,camera);
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+      frame=0;
+      const c=Math.cos(phi);
+      camera.position.set(distance/zoom*Math.cos(theta)*c,distance/zoom*Math.sin(theta)*c,distance/zoom*Math.sin(phi));
+      camera.position.add(focus).add(offset);camera.lookAt(focus.clone().add(offset));
+      renderer.render(scene,camera);
+    });
   };
   new ResizeObserver(()=>{
     const {clientWidth:w,clientHeight:h}=host;

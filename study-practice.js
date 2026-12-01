@@ -330,7 +330,8 @@
       const details = node('details');
       details.append(node('summary','Review Explanation'));
       const lastMiss = attempts.filter(a=>a.question===q.id&&!a.correct).sort((a,b)=>b.at-a.at)[0];
-      details.append(explanation(q,lastMiss));
+      if(q.model)details.append(node('p',q.stem),link('Study the source mesh and its relationships','./anatomy-3d.html?target='+q.model));
+      else details.append(explanation(q,lastMiss));
       const note = node('details');
       const field = node('textarea');field.className = 'study-note';field.rows = 3;field.setAttribute('aria-label','Personal note for '+q.topic);
       const saved = node('p');saved.setAttribute('role','status');

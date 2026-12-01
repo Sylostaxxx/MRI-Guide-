@@ -165,7 +165,7 @@ async function readPack(response,entry){
   if(digest!==entry.sha256)throw Error('Model integrity check failed.');
   return buffer;
 }
-async function loadPack(system,online=false){
+async function loadPack(system,online=false,batch=false){
   if(!viewer||loading.has(system)||loaded.has(system))return;
   const entry=packs[system],load=el('model-pack-'+system);
   loading.add(system);load.disabled=true;
@@ -184,7 +184,7 @@ async function loadPack(system,online=false){
     loaded.add(system);
     report(names[system]+(offline?' ready · available offline.':' ready · offline storage was unavailable.'));
     load.textContent='Loaded';el('model-remove-'+system).hidden=!offline;
-    refreshLayers();render();if(first)fit();
+    if(!batch){refreshLayers();render();if(first)fit();}
   }catch(error){report(error.message);}
   finally{loading.delete(system);load.disabled=loaded.has(system);}
 }
@@ -333,9 +333,9 @@ el('onlyStructure').onclick=()=>{
 };
 el('loadFull').onclick=async()=>{
   el('loadFull').disabled=true;
-  for(const system of Object.keys(packs))await loadPack(system,true);
+  for(const system of Object.keys(packs))await loadPack(system,true,true);
   el('loadFull').disabled=false;
-  el('modelRegion').value='';el('modelSystem').value='';fit();render();
+  el('modelRegion').value='';el('modelSystem').value='';refreshLayers();fit();render();
 };
 RegistryImageView.layout(el('modelImageFrame'),'modelMRI');
 async function begin(){
@@ -347,8 +347,9 @@ async function begin(){
   report('Select a system pack to download. The model stays on this device.');
   try{
     const cache=await caches.open(cacheName);
-    for(const key of Object.keys(packs))if(await cache.match(packs[key].path))await loadPack(key);
+    for(const key of Object.keys(packs))if(await cache.match(packs[key].path))await loadPack(key,false,true);
   }catch{}
+  refreshLayers();fit();
   if(structure&&!loaded.has(system))await loadPack(system,true);
   if(structure&&loaded.has(system)){hidden.delete(structure.layer);choose(target,true);}
   let saved=params.has('resume')||!target?read(gameKey):null;
