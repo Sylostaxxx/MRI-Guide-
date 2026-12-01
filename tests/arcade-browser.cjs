@@ -20,6 +20,18 @@ const {chromium}=require('playwright');
     const page=await browser.newPage({viewport:{width:1180,height:820}});
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
+    await page.goto(base);
+    await page.getByRole('link',{name:'Play 3D Anatomy Arcade',exact:true}).waitFor();
+    await page.getByRole('link',{name:'All Features',exact:true}).click();
+    await page.getByRole('heading',{name:'All Features',exact:true}).waitFor();
+    for(const name of ['Scanner Simulator','Slice Planner','Artifact Academy','Parameter Lab','Trouble Questions','Backup and restore']){
+      await page.locator('#featureDirectory').getByRole('link',{name:new RegExp('^'+name)}).waitFor();
+    }
+    await page.getByRole('link',{name:'3D Arcade',exact:true}).click();
+    await page.locator('#modelGameType').selectOption('find');
+    await page.getByRole('button',{name:'Play selected game',exact:true}).click();
+    await page.getByRole('heading',{name:/^Find /}).waitFor();
+    await page.getByRole('button',{name:'Exit challenge',exact:true}).click();
     const target=base+'anatomy-3d.html?target=FMA258716';
     await page.goto(target);
     await page.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));

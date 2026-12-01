@@ -11,3 +11,4 @@
 .correction-plot{display:block;max-width:min(100%,650px);height:auto;background:#0e1927;border-radius:8px}
 
 .breadcrumbs{display:flex;gap:.5rem;align-items:center;min-height:44px;margin-bottom:.6rem;color:#c2d7e9;flex-wrap:wrap}.breadcrumbs:empty{display:none}.breadcrumbs a{display:inline-flex;min-height:44px;align-items:center}
+.app-shortcuts{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center}.app-shortcuts a{display:inline-flex;align-items:center;min-height:44px}.app-shortcuts a:first-child{border-radius:8px;padding:0 10px;background:#203b4a;color:#a5f4df;font-weight:700;text-decoration:none}

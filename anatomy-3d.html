@@ -6,6 +6,14 @@
 </head><body><main class="model-page">
 <nav data-app-nav="anatomy" aria-label="Primary navigation"></nav>
 <header><h1>3D Anatomy Arcade</h1><p><a href="./">Body Region Library</a> · <a href="./?section=study-center">Study Center</a></p></header>
+<section class="arcade-start" aria-labelledby="arcade-start-title"><h2 id="arcade-start-title">Choose a game</h2>
+<p id="arcadeStartHelp">Pick a mode and press Play. On first use, the Arcade downloads a starter model pack.</p>
+<div class="model-toolbar"><label>Game mode <select id="modelGameType">
+<option value="find">Find It</option><option value="name">Name It</option><option value="speed">Speed Run</option>
+<option value="layer">Layer Challenge</option><option value="match">3D to MRI Challenge</option></select></label>
+<button id="modelStart" class="primary" disabled>Play selected game</button>
+<small id="modelAvailability"></small></div><p id="arcadeLaunchStatus" role="status"></p>
+</section>
 <div class="model-workspace">
 <div class="model-main">
   <div class="model-toolbar">
@@ -38,14 +46,6 @@
     <label>System filter <select id="modelSystem"><option value="">All systems</option></select></label>
     <div id="modelPacks"></div><div id="modelLayers"></div>
     <button id="onlyStructure" disabled>Isolate selected structure</button>
-  </details>
-  <details open><summary>Anatomy games</summary>
-    <label>Challenge <select id="modelGameType">
-      <option value="find">Find It</option><option value="name">Name It</option><option value="speed">Speed Run</option>
-      <option value="layer">Layer Challenge</option><option value="match">3D to MRI Challenge</option>
-    </select></label>
-    <button id="modelStart" disabled>Start challenge</button>
-    <small id="modelAvailability"></small>
   </details>
   <details id="modelExplore" open><summary>Structures and notes</summary>
     <label>Search loaded structures <input id="modelSearch" type="search"></label>

@@ -14,3 +14,4 @@ body{margin:0;background:#0c1520;color:#eaf4ff}.model-page{max-width:1440px;marg
 @media(max-width:760px){.model-workspace,.model-visuals:has(#mriPanel:not([hidden])){grid-template-columns:1fr}}
 [hidden]{display:none!important}
 #modelPacks{max-height:235px;overflow:auto;padding-right:4px}#modelStudy textarea{display:block;width:100%;min-height:72px}#modelLinks{display:flex;gap:8px;flex-wrap:wrap}
+.arcade-start{border:1px solid #507985;background:#163041;border-radius:12px;padding:12px 16px;margin:0 0 14px}.arcade-start h2,.arcade-start p{margin:.3rem 0}.arcade-start button.primary{background:#75dfca;color:#092923;font-weight:750}
